@@ -6,20 +6,19 @@ La implementación y las salidas están en `entrega.ipynb`.
 
 Los pesos iniciales se eligen al azar entre -1 y 1 (los sesgos arrancan en 0). `random.seed(n)` fija esa secuencia, así que con la misma semilla se obtiene siempre el mismo resultado. Con otra semilla la red arranca en otro punto, y por eso a veces aprende XOR y a veces no.
 
-Entrenando 50 semillas (0 a 49) durante 2000 épocas:
+Entrenando 100 semillas (0 a 99) durante 2000 épocas:
 
 | Activación oculta | Aprende XOR |
 |---|---|
-| ReLU | 13 de 50 |
-| Tanh | 45 de 50 |
+| ReLU | 25 de 100  |
+| Tanh | 91 de 100  |
 
 ## 3. ¿Por qué la red con ReLU no aprende XOR correctamente?
 
-La arquitectura **sí puede representar** XOR en **algunos casos**. 
-Por ejemplo, con `h1 = ReLU(x1 - x2)`, `h2 = ReLU(x2 - x1)` y `salida = h1 + h2`. Con la semilla 1 la red encuentra esta solución. 
+La arquitectura **sí puede representar** XOR en **algunos casos** como con la semilla 1.
 El problema es que **en la mayoría de las inicializaciones el descenso por gradiente no la encuentra**.
 
-La causa principal son las **neuronas muertas**. ReLU devuelve 0 para toda entrada negativa, y ahí su gradiente también es 0. Si una neurona da 0 para las cuatro entradas, sus pesos no se actualizan más.
+La causa principal es que ReLU devuelve 0 para toda entrada negativa, y ahí su gradiente también es 0. Si una neurona da 0 para las cuatro entradas, sus pesos no se actualizan más.
 
 Es lo que pasa con la semilla 0: `h2` nace con sus dos pesos negativos y nunca se activa. Queda solo `h1`, que es positiva en las cuatro entradas y por lo tanto se comporta como una función lineal. XOR no es linealmente separable, así que lo mejor que puede hacer la red es responder 0.5 a todo, con un error de 0.25. (El 25 % de exactitud sale del redondeo de valores que están justo en el umbral de 0.5.)
 
